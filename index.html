@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finot</title>
+    <link rel="stylesheet" href="finote.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="brand" href="#" aria-label="Finot home">
+            <span class="brand-mark">F</span>
+            <span class="brand-name">Finot</span>
+          </a>
+          <button
+            class="icon-button close-sidebar"
+            id="closeSidebar"
+            type="button"
+            aria-label="Close sidebar"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Graphics Center</span>
+          </a>
+        </nav>
+      </aside>
+
+      <div class="overlay" id="overlay"></div>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button
+            class="icon-button menu-button"
+            id="openSidebar"
+            type="button"
+            aria-label="Open sidebar"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="graphics-workspace">
+          <section
+            class="panel editor-panel"
+            aria-label="Image and text editor"
+          >
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Editor</span>
+                <h2>Add image and text</h2>
+              </div>
+            </div>
+            <p
+              class="save-status"
+              id="saveStatus"
+              role="status"
+              aria-live="polite"
+            >
+              Changes save automatically
+            </p>
+
+            <label class="upload-area" id="uploadArea" for="imageInput">
+              <input id="imageInput" type="file" accept="image/*" hidden />
+              <span class="upload-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
+                </svg>
+              </span>
+              <strong>Choose image from your PC</strong>
+              <span>PNG, JPG or SVG</span>
+            </label>
+
+            <div class="image-gradient-controls" aria-label="Image gradient">
+              <label class="gradient-field" for="gradientCoverage">
+                <span>Gradient coverage</span>
+                <select id="gradientCoverage">
+                  <option value="none">Off</option>
+                  <option value="half">Half image</option>
+                  <option value="full">Full image</option>
+                </select>
+              </label>
+              <label class="gradient-field" for="gradientColor">
+                <span>Gradient color</span>
+                <input id="gradientColor" type="color" value="#000000" />
+              </label>
+            </div>
+            <label
+              class="gradient-percent-field"
+              id="gradientPercentField"
+              for="gradientPercent"
+              hidden
+            >
+              <span
+                >Half coverage
+                <output id="gradientPercentValue">50%</output></span
+              >
+              <input
+                id="gradientPercent"
+                type="range"
+                min="1"
+                max="100"
+                value="50"
+              />
+            </label>
+
+            <section class="image-tools" aria-label="Image editing tools">
+              <div class="image-tools-heading">
+                <strong>Image editing</strong>
+                <button
+                  id="resetImageEdits"
+                  class="reset-image-button"
+                  type="button"
+                  aria-label="Reset all image edits"
+                  title="Reset all image edits"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7" />
+                  </svg>
+                  <span>Reset edits</span>
+                </button>
+              </div>
+              <div class="crop-tools">
+                <label class="image-tool-field" for="cropAspect">
+                  <span>Crop ratio</span>
+                  <select id="cropAspect">
+                    <option value="free">Free</option>
+                    <option value="original">Original</option>
+                    <option value="1">Square (1:1)</option>
+                    <option value="1.333333">Landscape (4:3)</option>
+                    <option value="1.777778">Wide (16:9)</option>
+                    <option value="0.75">Portrait (3:4)</option>
+                    <option value="0.5625">Story (9:16)</option>
+                  </select>
+                </label>
+                <button
+                  id="cropToggle"
+                  class="image-tool-button"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  Crop
+                </button>
+                <button
+                  id="cropApply"
+                  class="image-tool-button primary"
+                  type="button"
+                  hidden
+                >
+                  Apply crop
+                </button>
+                <button
+                  id="cropCancel"
+                  class="image-tool-button"
+                  type="button"
+                  hidden
+                >
+                  Cancel
+                </button>
+                <button id="cropReset" class="image-tool-button" type="button">
+                  Reset crop
+                </button>
+              </div>
+
+              <div class="image-adjustments">
+                <label class="adjustment-field">
+                  <span
+                    >Brightness <output id="brightnessValue">100%</output></span
+                  >
+                  <input
+                    id="brightness"
+                    type="range"
+                    min="0"
+                    max="200"
+                    value="100"
+                  />
+                </label>
+                <label class="adjustment-field">
+                  <span>Contrast <output id="contrastValue">100%</output></span>
+                  <input
+                    id="contrast"
+                    type="range"
+                    min="0"
+                    max="200"
+                    value="100"
+                  />
+                </label>
+                <label class="adjustment-field">
+                  <span
+                    >Saturation <output id="saturationValue">100%</output></span
+                  >
+                  <input
+                    id="saturation"
+                    type="range"
+                    min="0"
+                    max="200"
+                    value="100"
+                  />
+                </label>
+              </div>
+
+              <div class="image-transform-tools">
+                <label class="image-tool-field" for="rotation">
+                  <span>Rotate</span>
+                  <select id="rotation">
+                    <option value="0">0°</option>
+                    <option value="90">90°</option>
+                    <option value="180">180°</option>
+                    <option value="270">270°</option>
+                  </select>
+                </label>
+                <button
+                  class="image-tool-button"
+                  type="button"
+                  data-flip="horizontal"
+                  aria-pressed="false"
+                >
+                  Flip horizontal
+                </button>
+                <button
+                  class="image-tool-button"
+                  type="button"
+                  data-flip="vertical"
+                  aria-pressed="false"
+                >
+                  Flip vertical
+                </button>
+                <label class="image-tool-field" for="imageFilter">
+                  <span>Filter</span>
+                  <select id="imageFilter">
+                    <option value="none">Original</option>
+                    <option value="grayscale(100%)">Black &amp; white</option>
+                    <option value="sepia(100%)">Sepia</option>
+                    <option value="contrast(125%) saturate(140%)">Vivid</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <div class="text-layer" data-layer="2">
+              <div class="text-editor">
+                <label class="field-label" for="richText2">Text 2</label>
+                <div
+                  class="format-toolbar"
+                  role="toolbar"
+                  aria-label="Text 2 formatting"
+                >
+                  <button type="button" data-command="bold" title="Bold">
+                    <strong>B</strong>
+                  </button>
+                  <button type="button" data-command="italic" title="Italic">
+                    <em>I</em>
+                  </button>
+                  <button
+                    type="button"
+                    data-command="underline"
+                    title="Underline"
+                  >
+                    <u>U</u>
+                  </button>
+                  <button
+                    type="button"
+                    data-command="strikeThrough"
+                    title="Strikethrough"
+                  >
+                    <s>S</s>
+                  </button>
+                  <span class="toolbar-divider"></span>
+                  <button
+                    type="button"
+                    data-command="justifyLeft"
+                    title="Align left"
+                  >
+                    ≡
+                  </button>
+                  <button
+                    type="button"
+                    data-command="justifyCenter"
+                    title="Align center"
+                  >
+                    ≣
+                  </button>
+                  <button
+                    type="button"
+                    data-command="justifyRight"
+                    title="Align right"
+                  >
+                    ≡
+                  </button>
+                  <span class="toolbar-divider"></span>
+                  <label class="font-color" title="Text color">
+                    <span>A</span>
+                    <input id="textColor2" type="color" value="#ffffff" />
+                  </label>
+                  <select
+                    id="fontFamily2"
+                    class="font-family"
+                    aria-label="Text 2 font"
+                    title="Text 2 font"
+                  >
+                    <optgroup label="Amharic fonts">
+                      <option value="Noto Sans Ethiopic">
+                        Noto Sans Ethiopic
+                      </option>
+                      <option value="Noto Serif Ethiopic">
+                        Noto Serif Ethiopic
+                      </option>
+                      <option value="Nyala">Nyala</option>
+                      <option value="Ebrima">Ebrima</option>
+                      <option value="Ethiopic Addis">Ethiopic Addis</option>
+                      <option value="Addis Ababa">Addis Ababa</option>
+                      <option value="Adwa">Adwa</option>
+                      <option value="Adwa Sans Serif">Adwa Sans Serif</option>
+                      <option value="Anbassa">Anbassa</option>
+                      <option value="Arada">Arada</option>
+                      <option value="Entoto">Entoto</option>
+                      <option value="Ethiopia Primary">Ethiopia Primary</option>
+                      <option value="Ethiopic Abay">Ethiopic Abay</option>
+                      <option value="Ethiopic Lessan">Ethiopic Lessan</option>
+                      <option value="Ethiopic Sadiss">Ethiopic Sadiss</option>
+                    </optgroup>
+                    <optgroup label="English fonts">
+                      <option value="Arial">Arial</option>
+                      <option value="Calibri">Calibri</option>
+                      <option value="Cambria">Cambria</option>
+                      <option value="Candara">Candara</option>
+                      <option value="Comic Sans MS">Comic Sans MS</option>
+                      <option value="Consolas">Consolas</option>
+                      <option value="Constantia">Constantia</option>
+                      <option value="Corbel">Corbel</option>
+                      <option value="Georgia">Georgia</option>
+                      <option value="Segoe UI">Segoe UI</option>
+                      <option value="Times New Roman">Times New Roman</option>
+                      <option value="Trebuchet MS">Trebuchet MS</option>
+                      <option value="Verdana">Verdana</option>
+                      <option value="Garamond">Garamond</option>
+                      <option value="Bookman Old Style">
+                        Bookman Old Style
+                      </option>
+                    </optgroup>
+                  </select>
+                  <div
+                    class="size-control"
+                    role="group"
+                    aria-label="Text 2 size"
+                  >
+                    <button
+                      class="font-size-step"
+                      type="button"
+                      data-size-change="-1"
+                      aria-label="Decrease Text 2 size"
+                      title="Decrease size"
+                    >
+                      −
+                    </button>
+                    <input
+                      id="fontSize2"
+                      class="font-size"
+                      type="number"
+                      min="1"
+                      step="1"
+                      value="32"
+                      aria-label="Text 2 size in pixels"
+                      title="Type a size in pixels"
+                    />
+                    <span class="font-size-unit">px</span>
+                    <button
+                      class="font-size-step"
+                      type="button"
+                      data-size-change="1"
+                      aria-label="Increase Text 2 size"
+                      title="Increase size"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+                <div
+                  id="richText2"
+                  class="rich-text"
+                  contenteditable="true"
+                  role="textbox"
+                  aria-multiline="true"
+                  data-placeholder="Type another text..."
+                ></div>
+              </div>
+
+              <details class="text-effects" open>
+                <summary>Text effects</summary>
+                <div class="text-effects-grid">
+                  <label class="text-effect-color" for="strokeColor2">
+                    <span>Stroke color</span>
+                    <input id="strokeColor2" type="color" value="#000000" />
+                  </label>
+                  <label class="text-effect-range" for="strokeWidth2">
+                    <span
+                      >Stroke width
+                      <output id="strokeWidthValue2">0 px</output></span
+                    >
+                    <input
+                      id="strokeWidth2"
+                      type="range"
+                      min="0"
+                      max="12"
+                      step="0.5"
+                      value="0"
+                    />
+                  </label>
+                  <label class="text-effect-color" for="shadowColor2">
+                    <span>Shadow color</span>
+                    <input id="shadowColor2" type="color" value="#000000" />
+                  </label>
+                  <label class="text-effect-range" for="shadowBlur2">
+                    <span
+                      >Shadow blur
+                      <output id="shadowBlurValue2">6 px</output></span
+                    >
+                    <input
+                      id="shadowBlur2"
+                      type="range"
+                      min="0"
+                      max="30"
+                      value="6"
+                    />
+                  </label>
+                  <label class="text-effect-range" for="shadowX2">
+                    <span
+                      >Shadow left/right
+                      <output id="shadowXValue2">0 px</output></span
+                    >
+                    <input
+                      id="shadowX2"
+                      type="range"
+                      min="-20"
+                      max="20"
+                      value="0"
+                    />
+                  </label>
+                  <label class="text-effect-range" for="shadowY2">
+                    <span
+                      >Shadow up/down
+                      <output id="shadowYValue2">3 px</output></span
+                    >
+                    <input
+                      id="shadowY2"
+                      type="range"
+                      min="-20"
+                      max="20"
+                      value="3"
+                    />
+                  </label>
+                  <label class="text-effect-range" for="shadowOpacity2">
+                    <span
+                      >Shadow strength
+                      <output id="shadowOpacityValue2">35%</output></span
+                    >
+                    <input
+                      id="shadowOpacity2"
+                      type="range"
+                      min="0"
+                      max="100"
+                      value="35"
+                    />
+                  </label>
+                </div>
+              </details>
+
+              <label class="line-spacing-control" for="lineSpacing2">
+                <span
+                  >Line spacing
+                  <output id="lineSpacingValue2">125%</output></span
+                >
+                <input
+                  id="lineSpacing2"
+                  type="range"
+                  min="50"
+                  max="250"
+                  step="5"
+                  value="125"
+                />
+              </label>
+
+              <div class="position-controls">
+                <label>
+                  <span>Horizontal</span>
+                  <input
+                    id="textX2"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="50"
+                  />
+                </label>
+                <label>
+                  <span>Vertical</span>
+                  <input
+                    id="textY2"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="65"
+                  />
+                </label>
+                <label>
+                  <span>Opacity</span>
+                  <input
+                    id="textOpacity2"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="100"
+                  />
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="panel preview-panel"
+            aria-label="Preview and download"
+          >
+            <div class="panel-heading preview-heading">
+              <div>
+                <span class="eyebrow">Output</span>
+                <h2>Preview</h2>
+              </div>
+              <button
+                class="download-button"
+                id="downloadButton"
+                type="button"
+                disabled
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                </svg>
+                Download
+              </button>
+            </div>
+
+            <div class="preview-stage" id="previewStage">
+              <div class="empty-preview" id="emptyPreview">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <circle cx="8.5" cy="9" r="1.5" />
+                  <path d="m5 18 4-4 3 3 3-4 4 5" />
+                </svg>
+                <span>Your image preview will appear here</span>
+              </div>
+              <canvas id="previewCanvas" hidden></canvas>
+              <div
+                id="centerGuides"
+                class="center-guides"
+                hidden
+                aria-hidden="true"
+              >
+                <span class="center-guide-vertical"></span>
+                <span class="center-guide-horizontal"></span>
+              </div>
+              <div id="cropWorkspace" class="crop-workspace" hidden>
+                <div id="cropBox" class="crop-box">
+                  <span class="crop-grid"></span>
+                  <span
+                    class="crop-handle top-left"
+                    data-handle="top-left"
+                  ></span>
+                  <span
+                    class="crop-handle top-right"
+                    data-handle="top-right"
+                  ></span>
+                  <span
+                    class="crop-handle bottom-left"
+                    data-handle="bottom-left"
+                  ></span>
+                  <span
+                    class="crop-handle bottom-right"
+                    data-handle="bottom-right"
+                  ></span>
+                </div>
+              </div>
+              <div id="textOverlay" class="text-overlay" hidden></div>
+              <div id="textOverlay2" class="text-overlay" hidden></div>
+            </div>
+          </section>
+        </div>
+        <div class="theme-toggle-row">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to night mode"
+            aria-pressed="false"
+            title="Switch to night mode"
+          >
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"
+              />
+            </svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              />
+            </svg>
+            <span id="themeToggleLabel">Night mode</span>
+          </button>
+        </div>
+      </main>
+    </div>
+    <script src="/finot.js"></script>
+  </body>
+</html>
+<!-- Learning Git Pull -->
